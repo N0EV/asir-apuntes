@@ -1,0 +1,45 @@
+\documentclass[12pt]{article}
+
+\usepackage[spanish]{babel}
+\usepackage{fontspec}
+\setmainfont{Segoe UI}
+
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\usepackage{titlesec}
+
+\justifying
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7em}
+
+\titleformat{\section}
+  {\normalfont\bfseries\Large}
+  {}{0pt}{}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries\large}
+  {}{0pt}{}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries Título del trabajo}\\[0.8em]
+    Tu nombre\\
+    Asignatura\\
+    Fecha
+\end{center}
+
+\section*{Introducción}
+
+Escribe aquí el texto. LaTeX justificará los párrafos y dividirá algunas palabras con guiones cuando sea necesario.
+
+\section*{Desarrollo}
+
+Escribe aquí el resto del trabajo.
+
+\section*{Conclusión}
+
+Escribe aquí la conclusión.
+
+\end{document}
