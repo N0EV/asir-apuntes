@@ -1,5 +1,5 @@
-CREATE DATABASE IF NOT EXISTS ejercicio8;
-USE ejercicio8;
+CREATE DATABASE IF NOT EXISTS tienda_online;
+USE tienda_online;
 
 CREATE TABLE IF NOT EXISTS usuarios 
 (

@@ -71,14 +71,61 @@ INNER JOIN reservas r
 ORDER BY r.fecha_reserva DESC
 LIMIT 1;
 
--- -- 7. ¿En qué polideportivos ha jugado el usuario 'Mechelle Moran'o 'Barry Todd'? nombre y ciudad de polideportivos y nombre y apellidos usuario
+-- 7. ¿En qué polideportivos ha jugado el usuario 'Mechelle Moran'o 'Barry Todd'? nombre y ciudad de polideportivos y nombre y apellidos usuario
+SELECT 
+    u.nombre AS nombre,
+    u.apellidos AS apellidos,
+    p.ciudad,
+    p.nombre
+FROM usuarios u
+INNER JOIN usuario_reserva ur
+    ON u.id = ur.id_usuario
+INNER JOIN reservas r
+    ON ur.id_reserva = r.id
+INNER JOIN pistas pi
+    ON r.id_pista = pi.id
+INNER JOIN polideportivos p
+    ON pi.id_polideportivo = p.id
+WHERE ((u.nombre = 'Mechele' AND u.apellidos = 'Moran') OR (u.nombre = 'Barry' AND u.apellidos 'Todd'))
+AND ur.reservas = 1; -- Preguntar a Jesús porque esto no sale nada dado que los que asisten son pares y Mechele moran es impar
 
 -- 8. ¿Cuántas pistas cerradas tiene el polideportivo 'NI'?
+SELECT COUNT(*) AS total
+FROM pistas p
+INNER JOIN pistas_cerradas pc
+    ON p.id = pc.id_pista
+INNER JOIN polideportivos po
+    ON p.id_polideportivo = po.id
+WHERE po.nombre = 'NI';
 
 -- 9. ¿Cuántos usuarios distintos han jugado en los polideportivos de Ponferrada en el último mes?
+SELECT COUNT(DISTINCT ur.id_usuario) AS total_usuarios
+FROM usuario_reserva ur
+INNER JOIN reservas r
+    ON ur.id_reserva = r.id
+INNER JOIN pistas pi
+    ON r.id_pista = pi.id
+INNER JOIN polideportivos po
+    ON pi.id_polideportivo = po.id
+WHERE po.ciudad = 'Ponferrada'
+  AND r.fecha_uso >= DATE_SUB(NOW(), INTERVAL 1 MONTH);
 
 -- 10. ¿Cuál es el precio medio por tipo de pista en los polideportivos de Leon?
+SELECT 
+    pi.tipo,
+    CONCAT(ROUND(AVG(pi.precio),2),' €') AS precio_medio
+FROM pistas pi
+INNER JOIN polideportivos po
+    ON pi.id_polideportivo = po.id
+WHERE po.ciudad = 'Leon'
+GROUP BY pi.tipo;
 
 -- 11. Cantidad de pistas de cada tipo y de cada precio.
+SELECT
+FROM
+INNER JOIN
+WHERE
+
+
 
 -- 12. ¿Cuántas pistas cerradas tiene el polideportivo 'BR' y de qué tipo son?
